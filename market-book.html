@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimensional Drift — GIGGLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Love Ya Like A Sister', cursive;
+    background: #000;
+    background-image: url('images/bg.png');
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* 頂部列 */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .back-link {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ff6ec7;
+    text-decoration: none;
+    font-size: 22px;
+    text-shadow: 0 0 8px rgba(255, 110, 199, 0.5);
+    transition: transform 0.2s;
+  }
+  .back-link:hover { transform: translateX(-6px); }
+  nav.top { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav.top a {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ffeb3b;
+    text-decoration: none;
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(255, 235, 59, 0.5);
+  }
+  nav.top a:hover { color: #fff; }
+
+  /* 1. Hero 區：書封面 mockup + 標題 */
+  .hero {
+    padding: 80px 32px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-cover {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 40px;
+  }
+  .hero-cover img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+  }
+  .hero-title {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: clamp(48px, 6.5vw, 80px);
+    color: #00ff88;
+    line-height: 1;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+    transform: rotate(-1deg);
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .hero-meta {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 22px;
+    color: #ff6ec7;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(255, 110, 199, 0.5);
+  }
+
+  /* 章節 */
+  section.chapter {
+    padding: 60px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-num {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 22px;
+    color: #ffeb3b;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .section-title {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: clamp(36px, 5vw, 56px);
+    color: #ff6ec7;
+    margin-bottom: 32px;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255, 110, 199, 0.5);
+  }
+
+  /* 2. About 文字介紹 */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .about p {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #eee;
+    margin-bottom: 18px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+  }
+  .about-intro {
+    font-family: 'Noto Sans TC', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    color: #ffeb3b !important;
+    margin-bottom: 28px !important;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed rgba(255, 235, 59, 0.4);
+    letter-spacing: 1px;
+  }
+  .about-h3 {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ff6ec7;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 8px rgba(255, 110, 199, 0.4);
+  }
+  .about-h3:first-of-type { margin-top: 0; }
+  .about-section-divider {
+    border: none;
+    border-top: 1px dashed rgba(255, 110, 199, 0.3);
+    margin: 40px 0 28px;
+  }
+  .about-en-title {
+    font-family: 'Love Ya Like A Sister', cursive !important;
+    font-size: 28px !important;
+    color: #00ff88 !important;
+    margin-bottom: 6px !important;
+    line-height: 1.1;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+  }
+  .about-en-h3 {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 22px;
+    color: #ff6ec7;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 8px rgba(255, 110, 199, 0.4);
+  }
+  .about-en {
+    font-family: 'Love Ya Like A Sister', cursive !important;
+    font-size: 20px !important;
+    color: #ccc !important;
+    line-height: 1.65;
+    margin-bottom: 14px !important;
+    letter-spacing: 0.3px;
+  }
+  .about-meta {
+    background: rgba(255, 235, 59, 0.1);
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 235, 59, 0.3);
+    font-size: 18px;
+  }
+  .about-meta div { margin-bottom: 10px; }
+  .about-meta strong {
+    color: #ffeb3b;
+    font-weight: normal;
+    margin-right: 12px;
+    display: inline-block;
+    min-width: 70px;
+  }
+
+  /* 3. 內頁瀏覽（書本翻頁形式） */
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .page-item {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .page-item:hover { transform: scale(1.02); }
+  .page-item img {
+    width: 100%;
+    display: block;
+  }
+
+  /* 4. 視差展示（單頁大圖） */
+  .feature-page {
+    margin-top: 32px;
+    text-align: center;
+  }
+  .feature-page img {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(255, 235, 59, 0.2);
+  }
+
+  /* 底部 */
+  .next-work {
+    text-align: center;
+    padding: 100px 32px;
+    border-top: 1px dashed rgba(255, 110, 199, 0.4);
+    margin-top: 60px;
+  }
+  .next-work .label {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+  .next-work a {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: clamp(36px, 6vw, 56px);
+    color: #ff6ec7;
+    text-decoration: none;
+    text-shadow: 0 0 12px rgba(255, 110, 199, 0.5);
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .next-work a:hover { transform: rotate(-2deg) scale(1.05); }
+
+  /* ============================================
+     Hero 簡單版：只有標題
+     ============================================ */
+  .hero-simple {
+    text-align: center;
+    padding: 100px 32px 60px;
+    position: relative;
+    z-index: 10;
+  }
+  .hero-simple .hero-title {
+    margin-bottom: 12px;
+  }
+
+  /* ============================================
+     About + Cover 容器，4 張圖散落在側邊空白
+     ============================================ */
+  .content-with-scatter {
+    position: relative;
+    padding: 0 320px 0 320px;     /* 左 320, 右 420 給更大的圖 */
+    padding-right: 420px;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+  .content-with-scatter section.chapter {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: 100%;
+  }
+
+  /* 散落圖框：透明背景、無邊框、不會擋到文字點擊 */
+  .scatter-piece {
+    position: absolute;
+    z-index: 1;          /* 在文字下方 */
+    pointer-events: none;
+  }
+  .scatter-piece .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .scatter-piece .layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .scatter-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+  }
+
+  /* 4 張圖位置：環繞 Hero 標題 + About 章節 */
+  .scatter-left-top {
+    /* 左上：跟 Hero 標題在同高度，左側 */
+    top: 60px;
+    left: 0;
+    width: 280px;
+    transform: rotate(-4deg);
+    animation: scatter-float-1 8s ease-in-out infinite;
+  }
+  .scatter-right-top {
+    /* 右上：房子+時鐘，放大 */
+    top: 20px;
+    right: 0;
+    width: 360px;
+    transform: rotate(3deg);
+    animation: scatter-float-2 9s ease-in-out infinite 0.5s;
+  }
+  .scatter-left-bottom {
+    /* 左下：在 About 章節下半部，左側 */
+    top: 800px;
+    left: 0;
+    width: 300px;
+    transform: rotate(2deg);
+    animation: scatter-float-3 8.5s ease-in-out infinite 1s;
+  }
+  .scatter-right-bottom {
+    /* 右下：火車+建築，放大 */
+    top: 820px;
+    right: 0;
+    width: 400px;
+    transform: rotate(-3deg);
+    animation: scatter-float-4 9.5s ease-in-out infinite 1.5s;
+  }
+
+  @keyframes scatter-float-1 {0%,100%{transform:rotate(-3deg) translate(0,0);} 50%{transform:rotate(-2deg) translate(5px,-8px);}}
+  @keyframes scatter-float-2 {0%,100%{transform:rotate(2deg) translate(0,0);} 50%{transform:rotate(3deg) translate(-5px,-6px);}}
+  @keyframes scatter-float-3 {0%,100%{transform:rotate(2deg) translate(0,0);} 50%{transform:rotate(1deg) translate(6px,-5px);}}
+  @keyframes scatter-float-4 {0%,100%{transform:rotate(-2deg) translate(0,0);} 50%{transform:rotate(-1deg) translate(-4px,-7px);}}
+
+  /* ============================================
+     時間修補師：身體呼吸 + 雙手搖擺
+     ============================================ */
+  .scatter-repairer {
+    position: absolute;
+    top: 1700px;       /* 在 About 章節下半部右側 */
+    right: 0;
+    width: 500px;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(-3deg);
+    animation: repairer-float 8s ease-in-out infinite;
+  }
+  .scatter-repairer .scatter-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+  }
+  .scatter-repairer .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .scatter-repairer .layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* 主體呼吸 */
+  .repairer-body { animation: repairer-breathe 3.5s ease-in-out infinite; transform-origin: center bottom; }
+  @keyframes repairer-breathe {
+    0%, 100% { transform: scale(1, 1); }
+    50%      { transform: scale(1.015, 0.99); }
+  }
+
+  /* 左手搖擺：軸心在 40% 51%（連到身體的點） */
+  .repairer-left-arm {
+    animation: arm-wave-left 2.4s ease-in-out infinite;
+    transform-origin: 40% 51%;
+  }
+  @keyframes arm-wave-left {
+    0%, 100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(12deg); }
+  }
+
+  /* 右手搖擺：軸心在 70% 35%，比左手稍微錯開時間 */
+  .repairer-right-arm {
+    animation: arm-wave-right 2.6s ease-in-out infinite 0.3s;
+    transform-origin: 70% 35%;
+  }
+  @keyframes arm-wave-right {
+    0%, 100% { transform: rotate(8deg); }
+    50%      { transform: rotate(-12deg); }
+  }
+
+  /* 整體輕微浮動 */
+  @keyframes repairer-float {
+    0%, 100% { transform: rotate(-3deg) translate(0, 0); }
+    50%      { transform: rotate(-2deg) translate(-5px, -8px); }
+  }
+
+  /* 確保章節文字在散落圖上方 */
+  .content-with-scatter section.chapter {
+    position: relative;
+    z-index: 5;
+  }
+
+  @media (max-width: 1400px) {
+    .content-with-scatter { padding: 0 240px 0 220px; padding-right: 280px; }
+    .scatter-left-top { width: 220px; }
+    .scatter-right-top { width: 280px; }
+    .scatter-left-bottom { width: 240px; }
+    .scatter-right-bottom { width: 320px; }
+  }
+  @media (max-width: 1100px) {
+    .content-with-scatter { padding: 0 180px; padding-right: 200px; }
+    .scatter-left-top { width: 160px; }
+    .scatter-right-top { width: 180px; }
+    .scatter-left-bottom { width: 170px; }
+    .scatter-right-bottom { width: 200px; }
+  }
+  @media (max-width: 900px) {
+    /* 平板：縮小散落圖、容器留窄一點 */
+    .content-with-scatter { padding: 0 110px; }
+    .scatter-left-top, .scatter-right-top,
+    .scatter-left-bottom, .scatter-right-bottom { width: 100px; }
+    .hero-simple { padding: 60px 20px 40px; }
+  }
+  @media (max-width: 700px) {
+    /* 小螢幕：散落圖太擠就藏起來，只留 2 張 */
+    .content-with-scatter { padding: 0 70px; }
+    .scatter-left-top, .scatter-right-bottom { width: 70px; }
+    .scatter-right-top, .scatter-left-bottom { display: none; }
+  }
+  @media (max-width: 500px) {
+    /* 超小螢幕：全部散落圖藏起來，避免擠到文字 */
+    .content-with-scatter { padding: 0 20px; }
+    .scatter-piece { display: none; }
+  }
+
+  /* ============================================
+     共用動畫
+     ============================================ */
+  /* 漂浮（柔和上下） */
+  @keyframes drift-a {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(8px,-10px) rotate(1.5deg);}}
+  @keyframes drift-b {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(-10px,8px) rotate(-1.5deg);}}
+  @keyframes drift-c {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(12px,-6px) rotate(2deg);}}
+  @keyframes drift-d {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(-6px,-12px) rotate(-1deg);}}
+  @keyframes drift-e {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(10px,10px) rotate(2.5deg);}}
+  @keyframes drift-f {0%,100%{transform:translate(0,0) rotate(0);} 50%{transform:translate(-8px,6px) rotate(-2deg);}}
+
+  /* 跳動（短促上下，像彈簧） */
+  @keyframes bounce-a {0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+  @keyframes bounce-b {0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);}}
+  @keyframes bounce-c {0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
+
+  /* 指針擺動（小角度旋轉） */
+  @keyframes arrow-wiggle-h {0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(5deg);}}
+  @keyframes arrow-wiggle-v {0%,100%{transform:rotate(3deg);} 50%{transform:rotate(-5deg);}}
+
+  /* 緩慢自轉（星球用） */
+  @keyframes slow-rotate {0%{transform:rotate(0);} 100%{transform:rotate(360deg);}}
+
+  /* 蠕動（軟塊用，不規則扭動） */
+  @keyframes wiggle {0%,100%{transform:translate(0,0) skew(0,0);} 25%{transform:translate(2px,-3px) skew(2deg,1deg);} 50%{transform:translate(-2px,2px) skew(-1deg,-2deg);} 75%{transform:translate(3px,1px) skew(1deg,2deg);}}
+
+  /* 洞洞呼吸（微縮放） */
+  @keyframes hole-breathe {0%,100%{transform:scale(1);} 50%{transform:scale(1.04);}}
+
+  /* ============================================
+     ART 1 圖層動畫
+     6 個小人各自不同節奏漂浮
+     2 個洞洞輕微呼吸
+     ============================================ */
+  .a1-hole-top    { animation: hole-breathe 6s ease-in-out infinite; transform-origin: 15% 13%; }
+  .a1-hole-waves  { animation: hole-breathe 7s ease-in-out infinite 1s; transform-origin: 80% 82%; }
+  .a1-fig-yellow  { animation: drift-a 4.5s ease-in-out infinite; }
+  .a1-fig-pink    { animation: drift-b 5.2s ease-in-out infinite 0.3s; }
+  .a1-fig-cyan    { animation: drift-c 4.8s ease-in-out infinite 0.6s; }
+  .a1-fig-blue    { animation: drift-d 5.5s ease-in-out infinite 0.2s; }
+  .a1-fig-orange  { animation: drift-e 4.2s ease-in-out infinite 0.5s; }
+  .a1-fig-yellow2 { animation: drift-f 5s ease-in-out infinite 0.8s; }
+
+  /* ============================================
+     ART 2 圖層動畫
+     房子 + 8 個下方物體各自跳動
+     2 個時鐘漂浮、4 個指針擺動
+     星球緩慢自轉、軟塊蠕動
+     ============================================ */
+  .a2-planet           { animation: slow-rotate 30s linear infinite; transform-origin: 78% 51%; }
+  .a2-clock-pink-base  { animation: drift-a 6s ease-in-out infinite; }
+  .a2-clock-pink-arrow-h { animation: arrow-wiggle-h 2.5s ease-in-out infinite;        transform-origin: 17% 18%; }
+  .a2-clock-pink-arrow-v { animation: arrow-wiggle-v 2.8s ease-in-out infinite 0.3s;   transform-origin: 17% 18%; }
+  .a2-clock-green-base { animation: drift-b 5.5s ease-in-out infinite 0.5s; }
+  .a2-clock-green-arrow-h { animation: arrow-wiggle-h 2.3s ease-in-out infinite 0.2s;  transform-origin: 78% 11%; }
+  .a2-clock-green-arrow-v { animation: arrow-wiggle-v 2.6s ease-in-out infinite 0.4s;  transform-origin: 78% 11%; }
+  .a2-house            { animation: bounce-a 1.6s ease-in-out infinite; transform-origin: center bottom; }
+  .a2-bottom-1         { animation: bounce-b 1.8s ease-in-out infinite 0.05s; transform-origin: center bottom; }
+  .a2-bottom-2         { animation: bounce-c 1.7s ease-in-out infinite 0.1s; transform-origin: center bottom; }
+  .a2-bottom-3         { animation: bounce-a 1.9s ease-in-out infinite 0.15s; transform-origin: center bottom; }
+  .a2-bottom-4         { animation: bounce-b 1.6s ease-in-out infinite 0.2s; transform-origin: center bottom; }
+  .a2-bottom-5         { animation: bounce-c 2s ease-in-out infinite 0.25s; transform-origin: center bottom; }
+  .a2-bottom-6         { animation: bounce-a 1.7s ease-in-out infinite 0.3s; transform-origin: center bottom; }
+  .a2-bottom-7         { animation: bounce-b 1.8s ease-in-out infinite 0.35s; transform-origin: center bottom; }
+  .a2-bottom-8         { animation: bounce-c 1.9s ease-in-out infinite 0.4s; transform-origin: center bottom; }
+  .a2-wiggle-blob      { animation: wiggle 3.5s ease-in-out infinite; transform-origin: 84% 81%; }
+
+  /* ART 3, 4 整張漂浮 */
+  /* art-3 整張蠕動（像有機生物在動） */
+  .piece-static-1 { animation: art3-wiggle 4s ease-in-out infinite; }
+  @keyframes art3-wiggle {
+    0%, 100% { transform: translate(0, 0) skew(0, 0) rotate(0); }
+    25%      { transform: translate(3px, -2px) skew(2deg, 1deg) rotate(1deg); }
+    50%      { transform: translate(-2px, 3px) skew(-1deg, -2deg) rotate(-1deg); }
+    75%      { transform: translate(2px, 1px) skew(1deg, 2deg) rotate(0.5deg); }
+  }
+
+  /* art-4 整張慢慢漂浮 */
+  .piece-static-2 { animation: drift-d 7s ease-in-out infinite 0.5s; }
+
+  @media (max-width: 768px) {
+    section.chapter { padding: 40px 20px; }
+    .hero { padding: 40px 20px; }
+    .top-bar { padding: 14px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    .pages-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="illustration.html" class="back-link">← back to Illustration</a>
+    <nav class="top">
+      <a href="index.html">Home</a>
+      <a href="illustration.html">Illustration</a>
+      <a href="animation.html">Animation</a>
+      <a href="character-design.html">Character Design</a>
+      <a href="experiments.html">Experiments</a>
+    </nav>
+  </div>
+
+  <!-- ★ About + Cover 包在一起，4 張動畫圖散落在兩側空白 -->
+  <div class="content-with-scatter">
+
+    <!-- ★ Hero 主視覺：純標題（在容器內，散落圖能環繞它） -->
+    <section class="hero-simple">
+      <div class="hero-title">Dimensional Drift</div>
+      <div class="hero-meta">Picture Book · 2024</div>
+    </section>
+
+    <!-- 左側散落區 -->
+    <div class="scatter-piece scatter-left-top">
+      <div class="scatter-inner">
+        <div class="layer a1-hole-top"><img src="images/dimensional-drift/art-1/hole-top.png" alt=""></div>
+        <div class="layer a1-hole-waves"><img src="images/dimensional-drift/art-1/hole-waves.png" alt=""></div>
+        <div class="layer a1-fig-yellow"><img src="images/dimensional-drift/art-1/figure-yellow.png" alt=""></div>
+        <div class="layer a1-fig-pink"><img src="images/dimensional-drift/art-1/figure-pink.png" alt=""></div>
+        <div class="layer a1-fig-cyan"><img src="images/dimensional-drift/art-1/figure-cyan.png" alt=""></div>
+        <div class="layer a1-fig-blue"><img src="images/dimensional-drift/art-1/figure-blue.png" alt=""></div>
+        <div class="layer a1-fig-orange"><img src="images/dimensional-drift/art-1/figure-orange.png" alt=""></div>
+        <div class="layer a1-fig-yellow2"><img src="images/dimensional-drift/art-1/figure-yellow2.png" alt=""></div>
+      </div>
+    </div>
+
+    <div class="scatter-piece scatter-left-bottom">
+      <div class="scatter-inner">
+        <div class="layer piece-static-1"><img src="images/dimensional-drift/art-3.png" alt=""></div>
+      </div>
+    </div>
+
+    <!-- 右側散落區 -->
+    <div class="scatter-piece scatter-right-top">
+      <div class="scatter-inner">
+        <div class="layer a2-clock-pink-base"><img src="images/dimensional-drift/art-2/clock-pink-base.png" alt=""></div>
+        <div class="layer a2-clock-pink-arrow-h"><img src="images/dimensional-drift/art-2/clock-pink-arrow-h.png" alt=""></div>
+        <div class="layer a2-clock-pink-arrow-v"><img src="images/dimensional-drift/art-2/clock-pink-arrow-v.png" alt=""></div>
+        <div class="layer a2-clock-green-base"><img src="images/dimensional-drift/art-2/clock-green-base.png" alt=""></div>
+        <div class="layer a2-clock-green-arrow-h"><img src="images/dimensional-drift/art-2/clock-green-arrow-h.png" alt=""></div>
+        <div class="layer a2-clock-green-arrow-v"><img src="images/dimensional-drift/art-2/clock-green-arrow-v.png" alt=""></div>
+        <div class="layer a2-planet"><img src="images/dimensional-drift/art-2/planet.png" alt=""></div>
+        <div class="layer a2-house"><img src="images/dimensional-drift/art-2/house.png" alt=""></div>
+        <div class="layer a2-bottom-1"><img src="images/dimensional-drift/art-2/bottom-1.png" alt=""></div>
+        <div class="layer a2-bottom-2"><img src="images/dimensional-drift/art-2/bottom-2.png" alt=""></div>
+        <div class="layer a2-bottom-3"><img src="images/dimensional-drift/art-2/bottom-3.png" alt=""></div>
+        <div class="layer a2-bottom-4"><img src="images/dimensional-drift/art-2/bottom-4.png" alt=""></div>
+        <div class="layer a2-bottom-5"><img src="images/dimensional-drift/art-2/bottom-5.png" alt=""></div>
+        <div class="layer a2-bottom-6"><img src="images/dimensional-drift/art-2/bottom-6.png" alt=""></div>
+        <div class="layer a2-bottom-7"><img src="images/dimensional-drift/art-2/bottom-7.png" alt=""></div>
+        <div class="layer a2-bottom-8"><img src="images/dimensional-drift/art-2/bottom-8.png" alt=""></div>
+        <div class="layer a2-wiggle-blob"><img src="images/dimensional-drift/art-2/wiggle-blob.png" alt=""></div>
+      </div>
+    </div>
+
+    <div class="scatter-piece scatter-right-bottom">
+      <div class="scatter-inner">
+        <div class="layer piece-static-2"><img src="images/dimensional-drift/art-4.png" alt=""></div>
+      </div>
+    </div>
+
+    <!-- 時間修補師：在 About 下半部右側空白處，雙手搖擺 -->
+    <div class="scatter-repairer">
+      <div class="scatter-inner">
+        <div class="layer repairer-body"><img src="images/dimensional-drift/repairer/body.png" alt=""></div>
+        <div class="layer repairer-left-arm"><img src="images/dimensional-drift/repairer/left-arm.png" alt=""></div>
+        <div class="layer repairer-right-arm"><img src="images/dimensional-drift/repairer/right-arm.png" alt=""></div>
+      </div>
+    </div>
+
+
+  <!-- 2. About 介紹 -->
+  <section class="chapter">
+    <div class="section-num">01</div>
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <div class="about">
+        <p class="about-intro">維度漂移（Dimensional Drift）</p>
+
+        <p>「維度漂移」這個名字描繪了一個世界中的現實在不同維度間滑動和變化的現象，特別是時間和空間不再固定的情況。在這個未來的世界裡，便利性達到了極端，讓時間、空間的結構開始鬆動，甚至產生了不穩定的漂移感。</p>
+
+        <h3 class="about-h3">四維空間的角度</h3>
+        <p>從四維空間的角度來看，維度漂移可以理解為人們不再局限於三維世界，時間也不再是線性或穩定的。不同時間段和空間位置可能無縫融合，這使得過去、現在和未來交錯，人們的生命循環可以在短時間內從出生到死亡急速變化。這樣的世界似乎在四維上是流動的、靈活的，讓人迷失在無限的變化中。</p>
+
+        <h3 class="about-h3">核心思考</h3>
+        <p>做這個主題不只是希望表達給大家這個世界的樣貌可能會是什麼樣子，更希望大家思考——在未來「時間」越來越便利是好還是壞？我們是不是沒辦法再感受到時間的存在了？</p>
+
+        <hr class="about-section-divider">
+
+        <p class="about-en-title">Dimensional Drift</p>
+        <p class="about-en">The name "Dimensional Drift" depicts a phenomenon where reality slides and shifts between different dimensions—a world where time and space are no longer fixed. In this future, convenience has been pushed to such an extreme that the very fabric of spacetime begins to loosen, creating an unstable sense of "drifting."</p>
+
+        <h3 class="about-en-h3">A Four-Dimensional Perspective</h3>
+        <p class="about-en">From the perspective of four-dimensional space, Dimensional Drift implies that humanity is no longer confined to a three-dimensional world, and time is no longer linear or stable. Different eras and spatial locations may merge seamlessly, causing the past, present, and future to interweave. In this reality, a person's life cycle could accelerate from birth to death in a mere blink of an eye. This world becomes fluid and flexible across four dimensions, leaving one lost in a sea of infinite transformation.</p>
+
+        <h3 class="about-en-h3">Core Reflection</h3>
+        <p class="about-en">The goal of exploring this theme is not just to visualize what such a world might look like, but to provoke a deeper question: Is the increasing "convenience" of time in the future truly a good thing? Are we reaching a point where we can no longer feel the weight or the existence of time itself?</p>
+      </div>
+      <div class="about-meta">
+        <div><strong>Type</strong> Picture Book</div>
+        <div><strong>Year</strong> 2024</div>
+        <div><strong>Tools</strong> Adobe Illustrator, Procreate</div>
+        <div><strong>Pages</strong> 29</div>
+        <div><strong>Size</strong> 120 × 120 mm</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Feature 主畫面 -->
+  <section class="chapter">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Cover</h2>
+    <div class="feature-page">
+      <img src="images/market-book-page-01.png" alt="封面">
+    </div>
+  </section>
+
+  </div><!-- /content-with-scatter -->
+
+  <!-- 4. 內頁瀏覽 -->
+  <section class="chapter">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Pages</h2>
+    <div class="pages-grid">
+      <div class="page-item"><img src="images/market-book-page-02.png" alt="頁 2"></div>
+      <div class="page-item"><img src="images/market-book-page-03.png" alt="頁 3"></div>
+      <div class="page-item"><img src="images/market-book-page-04.png" alt="頁 4"></div>
+      <div class="page-item"><img src="images/market-book-page-05.png" alt="頁 5"></div>
+      <div class="page-item"><img src="images/market-book-page-06.png" alt="頁 6"></div>
+      <div class="page-item"><img src="images/market-book-page-07.png" alt="頁 7"></div>
+      <div class="page-item"><img src="images/market-book-page-08.png" alt="頁 8"></div>
+      <div class="page-item"><img src="images/market-book-page-09.png" alt="頁 9"></div>
+      <div class="page-item"><img src="images/market-book-page-10.png" alt="頁 10"></div>
+      <div class="page-item"><img src="images/market-book-page-11.png" alt="頁 11"></div>
+      <div class="page-item"><img src="images/market-book-page-12.png" alt="頁 12"></div>
+      <div class="page-item"><img src="images/market-book-page-13.png" alt="頁 13"></div>
+      <div class="page-item"><img src="images/market-book-page-14.png" alt="頁 14"></div>
+      <div class="page-item"><img src="images/market-book-page-15.png" alt="頁 15"></div>
+      <div class="page-item"><img src="images/market-book-page-16.png" alt="頁 16"></div>
+      <div class="page-item"><img src="images/market-book-page-17.png" alt="頁 17"></div>
+      <div class="page-item"><img src="images/market-book-page-18.png" alt="頁 18"></div>
+      <div class="page-item"><img src="images/market-book-page-19.png" alt="頁 19"></div>
+      <div class="page-item"><img src="images/market-book-page-20.png" alt="頁 20"></div>
+      <div class="page-item"><img src="images/market-book-page-21.png" alt="頁 21"></div>
+      <div class="page-item"><img src="images/market-book-page-22.png" alt="頁 22"></div>
+      <div class="page-item"><img src="images/market-book-page-23.png" alt="頁 23"></div>
+      <div class="page-item"><img src="images/market-book-page-24.png" alt="頁 24"></div>
+      <div class="page-item"><img src="images/market-book-page-25.png" alt="頁 25"></div>
+      <div class="page-item"><img src="images/market-book-page-26.png" alt="頁 26"></div>
+      <div class="page-item"><img src="images/market-book-page-27.png" alt="頁 27"></div>
+      <div class="page-item"><img src="images/market-book-page-28.png" alt="頁 28"></div>
+      <div class="page-item"><img src="images/market-book-page-29.png" alt="頁 29"></div>
+    </div>
+  </section>
+
+  <!-- 下一個作品 -->
+  <div class="next-work">
+    <div class="label">back to gallery</div>
+    <a href="illustration.html">→ More Illustrations</a>
+  </div>
+
+</body>
+</html>

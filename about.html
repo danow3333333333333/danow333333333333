@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — GIGGLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Love Ya Like A Sister', cursive;
+    background: #000;
+    background-image: url('images/bg.png');
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+  }
+
+  /* ── Top bar ── */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .back-link {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ff6ec7;
+    text-decoration: none;
+    font-size: 22px;
+    text-shadow: 0 0 8px rgba(255,110,199,0.5);
+    transition: transform 0.2s;
+  }
+  .back-link:hover { transform: translateX(-6px); }
+  nav.top { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav.top a {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ffeb3b;
+    text-decoration: none;
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(255,235,59,0.5);
+    transition: color 0.2s;
+  }
+  nav.top a:hover { color: #fff; }
+  nav.top a.current { color: #ff6ec7; }
+
+  /* ── Main layout ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+  }
+
+  /* ── Big title ── */
+  .page-title {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: clamp(64px, 10vw, 120px);
+    color: #ff6ec7;
+    line-height: 1;
+    margin-bottom: 72px;
+    text-shadow: 0 0 24px rgba(255,110,199,0.6);
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  /* ── Two-column layout ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* ── Left: text content ── */
+  .about-text h2 {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 32px;
+    color: #00ff88;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(0,255,136,0.5);
+  }
+
+  .about-text p {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 20px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 40px;
+  }
+  .tool-tag {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 16px;
+    color: #000;
+    background: #ffeb3b;
+    padding: 4px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Right: info card ── */
+  .about-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 36px 28px;
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 100px;
+  }
+
+  .card-row {
+    margin-bottom: 28px;
+  }
+  .card-label {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 14px;
+    color: #ffeb3b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-value {
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 20px;
+    color: #fff;
+  }
+
+  /* ── Contact links ── */
+  .contact-links {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-family: 'Love Ya Like A Sister', cursive;
+    font-size: 19px;
+    color: #fff;
+    transition: color 0.2s, transform 0.2s;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .contact-link:hover {
+    color: #ff6ec7;
+    transform: translateX(4px);
+    background: rgba(255,110,199,0.1);
+    border-color: rgba(255,110,199,0.3);
+  }
+  .contact-link .icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 28px 0;
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .about-card {
+      position: static;
+    }
+  }
+  @media (max-width: 480px) {
+    .page { padding: 48px 20px 80px; }
+    .top-bar { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← back to caterpillar</a>
+    <nav class="top">
+      <a href="illustration.html">Illustration</a>
+      <a href="animation.html">Animation</a>
+      <a href="character-design.html">Character Design</a>
+      <a href="experiments.html">Experiments</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    <div class="page-title">About</div>
+
+    <div class="about-grid">
+
+      <!-- ── Left column: bio ── -->
+      <div class="about-text">
+
+        <h2>Hello ✦</h2>
+        <p>
+          I'm a Taiwan-based creator dedicated to bringing whimsical worlds
+          and unconventional ideas to life. My practice spans illustration,
+          playful animation, and book design, alongside handcrafted dolls
+          and tactile art. By blending these mediums with interactive design,
+          I invite everyone to step inside the vibrant, delightfully strange
+          reality I see.
+        </p>
+
+        <h2>Tools</h2>
+        <div class="tools-list">
+          <span class="tool-tag">Adobe Illustrator</span>
+          <span class="tool-tag">Photoshop</span>
+          <span class="tool-tag">Procreate</span>
+          <span class="tool-tag">After Effects</span>
+          <span class="tool-tag">TouchDesigner</span>
+        </div>
+
+      </div>
+
+      <!-- ── Right column: info card ── -->
+      <div class="about-card">
+
+        <div class="card-row">
+          <div class="card-label">Name</div>
+          <div class="card-value">wen shan wu</div>
+        </div>
+
+        <div class="card-row">
+          <div class="card-label">Based in</div>
+          <div class="card-value">Taiwan 🇹🇼</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="card-label" style="margin-bottom:14px;">Say hello</div>
+        <div class="contact-links">
+
+          <a href="mailto:winnie0921989586@gmail.com" class="contact-link">
+            <span class="icon">✉️</span>
+            winnie0921989586<br>@gmail.com
+          </a>
+
+          <a href="https://www.instagram.com/__333333333333_?igsh=MWg1Y2VrMmgwbm52bw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="contact-link">
+            <span class="icon">📷</span>
+            @__333333333333_
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
